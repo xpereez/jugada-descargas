@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Jugada</title>
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jugada">
+<meta name="theme-color" content="#ffcb3d">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:18px;padding:28px 24px;background:#ffcb3d;color:#3b2a55;font:600 19px/1.35 ui-rounded,system-ui,sans-serif;text-align:center}
+img{width:112px;height:112px;border-radius:26px}
+h1{margin:0;font-size:44px;line-height:1}
+p{margin:0;max-width:320px}
+[hidden]{display:none!important}
+.via{width:240px;height:14px;border-radius:9px;background:rgba(59,42,85,.18);overflow:hidden}
+#barra{width:0;height:100%;border-radius:9px;background:#e5304f}
+form{display:grid;gap:12px;width:100%;max-width:320px}
+input{width:100%;padding:13px 14px;border:2px solid #3b2a55;border-radius:14px;background:#fff;color:#3b2a55;font:inherit;font-size:17px}
+button{min-height:50px;border:0;border-radius:16px;background:#3b2a55;color:#fff;font:inherit}
+</style>
+</head>
+<body>
+<img src="icono-192.png" alt="">
+<h1>Jugada</h1>
+<p id="di" role="status">Abriendo…</p>
+<div class="via" id="via" hidden><div id="barra"></div></div>
+<form id="f" hidden><input id="enlace" aria-label="Tu enlace" placeholder="Pega aquí tu enlace" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Entrar</button></form>
+<button id="otra" hidden>Reintentar</button>
+<script type="module" src="puerta.js"></script>
+</body>
+</html>
