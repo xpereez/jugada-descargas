@@ -24,6 +24,7 @@ form{display:grid;gap:12px;width:100%;max-width:320px}
 input{width:100%;padding:13px 14px;border:2px solid #3b2a55;border-radius:14px;background:#fff;color:#3b2a55;font:inherit;font-size:17px}
 #app{display:grid;place-items:center;width:100%;max-width:320px;text-decoration:none}
 button,#app{min-height:50px;border:0;border-radius:16px;background:#3b2a55;color:#fff;font:inherit}
+#app{min-height:72px;border-radius:24px;font-size:28px}
 </style>
 </head>
 <body>
@@ -32,7 +33,7 @@ button,#app{min-height:50px;border:0;border-radius:16px;background:#3b2a55;color
 <p id="di" role="status">Abriendo…</p>
 <div class="via" id="via" hidden><div id="barra"></div></div>
 <form id="f" hidden><input id="enlace" aria-label="Tu enlace" placeholder="Pega aquí tu enlace" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Entrar</button></form>
-<a id="app" hidden>Abrir Jugada</a>
+<a id="app" hidden>Jugar</a>
 <button id="otra" hidden>Reintentar</button>
 <script type="module" src="puerta.js"></script>
 </body>

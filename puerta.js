@@ -23,9 +23,10 @@ let quien = ''; try { quien = decodeURIComponent(reto?.[3] || '').trim().slice(0
 if (l) entra(l);
 else if (!reto) pideEnlace('Entra con el enlace que te han pasado.');
 else if (!/Android/.test(navigator.userAgent)) pideEnlace(`${dice} Abre Jugada desde tu pantalla de inicio. Para jugar aquí, pega tu enlace de Jugada.`);
-else if (/&sin$/.test(location.hash)) pinta(`${dice} Tu app aún no abre enlaces: entra en Jugada e instala la app nueva que te ofrece en el menú.`);
 else {
-  const vuelta = location.href.split('#')[0] + '#reto=' + reto[1] + '&sin'; pinta(dice, 'app');
+  // lo abre el toque en el botón: Chrome no deja saltar a una app sin él, y al intentarlo manda a la página de «&sin» aunque la app esté bien
+  const vuelta = location.href.split('#')[0] + '#reto=' + reto[1] + '&sin', sin = /&sin$/.test(location.hash);
+  pinta(sin ? `${dice} No se ha podido abrir la app. Entra en Jugada desde su icono e instala la app nueva si te la ofrece en el menú.` : dice, 'app'); $('app').textContent = sin ? 'Probar otra vez' : 'Jugar';
   $('app').href = `intent://reto/${reto[1]}#Intent;scheme=jugada;package=es.xpereez.jugada;S.browser_fallback_url=${encodeURIComponent(vuelta)};end`;
-  addEventListener('hashchange', () => location.reload()); const salta = () => setTimeout(() => { location.href = $('app').href; }, 300); if (document.readyState === 'complete') salta(); else addEventListener('load', salta); // si el navegador no deja abrirla sola, queda el botón
+  addEventListener('hashchange', () => location.reload());
 }
