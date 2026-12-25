@@ -24,9 +24,10 @@ if (l) entra(l);
 else if (!reto) pideEnlace('Entra con el enlace que te han pasado.');
 else if (!/Android/.test(navigator.userAgent)) pideEnlace(`${dice} Abre Jugada desde tu pantalla de inicio${liga ? ' y escríbelo en «Competir», «Tengo un código»' : ''}. Para jugar aquí, pega tu enlace de Jugada.`);
 else {
+  // sin «package»: vale la app que haya, la de los amigos o la de Play Store (com.playbbygames.jugada)
   // lo abre el toque en el botón: Chrome no deja saltar a una app sin él, y al intentarlo manda a la página de «&sin» aunque la app esté bien
   const vuelta = location.href.split('#')[0] + '#reto=' + reto[1] + '&sin', sin = /&sin$/.test(location.hash);
   pinta(sin ? `${dice} No se ha podido abrir la app. Entra en Jugada desde su icono e instala la app nueva si te la ofrece en el menú.` : dice, 'app'); $('app').textContent = sin ? 'Probar otra vez' : liga ? 'Ver la competición' : 'Jugar';
-  $('app').href = `intent://reto/${reto[1]}#Intent;scheme=jugada;package=es.xpereez.jugada;S.browser_fallback_url=${encodeURIComponent(vuelta)};end`;
+  $('app').href = `intent://reto/${reto[1]}#Intent;scheme=jugada;S.browser_fallback_url=${encodeURIComponent(vuelta)};end`;
   addEventListener('hashchange', () => location.reload());
 }
