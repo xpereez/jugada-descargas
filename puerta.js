@@ -19,14 +19,14 @@ $('f').onsubmit = e => { e.preventDefault(); const t = $('enlace').value.trim(),
 $('otra').onclick = () => location.reload();
 // #reto=<juego>.<puntos>.<quién>: un colega te reta. En Android lo abre la app; en iPhone un enlace no puede abrir el icono de la pantalla de inicio
 const l = lee(location.hash), reto = /[#&]reto=([a-z0-9]{1,40}\.(\d{1,7})\.([\w%~!*.-]{0,180}))(?=&|$)/.exec(location.hash);
-let quien = ''; try { quien = decodeURIComponent(reto?.[3] || '').trim().slice(0, 20); } catch {} const dice = `${quien || 'Un colega'} te reta: ha hecho ${reto?.[2]}.`;
+let quien = ''; try { quien = decodeURIComponent(reto?.[3] || '').trim().slice(0, 20); } catch {} const liga = /^liga\./.test(reto?.[1] || ''), dice = liga ? `Te invitan a una competición de Jugada. Código: ${quien}.` : `${quien || 'Un colega'} te reta: ha hecho ${reto?.[2]}.`; // reto=liga.1.CODIGO: invitación a una competición
 if (l) entra(l);
 else if (!reto) pideEnlace('Entra con el enlace que te han pasado.');
-else if (!/Android/.test(navigator.userAgent)) pideEnlace(`${dice} Abre Jugada desde tu pantalla de inicio. Para jugar aquí, pega tu enlace de Jugada.`);
+else if (!/Android/.test(navigator.userAgent)) pideEnlace(`${dice} Abre Jugada desde tu pantalla de inicio${liga ? ' y escríbelo en «Competir», «Tengo un código»' : ''}. Para jugar aquí, pega tu enlace de Jugada.`);
 else {
   // lo abre el toque en el botón: Chrome no deja saltar a una app sin él, y al intentarlo manda a la página de «&sin» aunque la app esté bien
   const vuelta = location.href.split('#')[0] + '#reto=' + reto[1] + '&sin', sin = /&sin$/.test(location.hash);
-  pinta(sin ? `${dice} No se ha podido abrir la app. Entra en Jugada desde su icono e instala la app nueva si te la ofrece en el menú.` : dice, 'app'); $('app').textContent = sin ? 'Probar otra vez' : 'Jugar';
+  pinta(sin ? `${dice} No se ha podido abrir la app. Entra en Jugada desde su icono e instala la app nueva si te la ofrece en el menú.` : dice, 'app'); $('app').textContent = sin ? 'Probar otra vez' : liga ? 'Ver la competición' : 'Jugar';
   $('app').href = `intent://reto/${reto[1]}#Intent;scheme=jugada;package=es.xpereez.jugada;S.browser_fallback_url=${encodeURIComponent(vuelta)};end`;
   addEventListener('hashchange', () => location.reload());
 }
